@@ -1,123 +1,84 @@
-```html
 <!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ohosu-Machineries And Co. Limited</title>
+<style>
+*{margin:0;box-sizing:border-box;font-family:Arial,sans-serif}body{background:#f4f6f8;color:#17202a}
+header{position:sticky;top:0;background:#0b1f35;color:#fff;padding:16px 5%;display:flex;justify-content:space-between;z-index:9}
+.logo{font-weight:900}.logo span{color:#ffb400}nav a{color:#fff;text-decoration:none;margin-left:16px;font-weight:bold}
+.hero{background:linear-gradient(rgba(5,20,38,.85),rgba(5,20,38,.85));color:#fff;text-align:center;padding:85px 20px}
+.hero h1{font-size:clamp(32px,6vw,56px)}.hero h1 span{color:#ffb400}.hero p{margin:18px auto;max-width:720px;line-height:1.6;font-size:18px}
+.btn{display:inline-block;background:#25d366;color:#fff;padding:15px 26px;border-radius:40px;text-decoration:none;font-weight:900;margin:6px}
+section{padding:60px 5%;max-width:1200px;margin:auto}h2{text-align:center;font-size:34px}.sub{text-align:center;color:#5d6d7e;margin:12px 0 32px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.card{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 8px 25px rgba(0,0,0,.08);transition:.3s}.card:hover{transform:translateY(-6px)}
+.card img{width:100%;height:220px;object-fit:cover;background:#e8edf2}.card div{padding:20px}.card p{color:#555;line-height:1.6;margin:8px 0}
+.card a{color:#128c4a;font-weight:900;text-decoration:none}
+.filters{text-align:center;margin-bottom:24px}.filters button{border:0;padding:11px 18px;margin:4px;border-radius:30px;font-weight:bold;cursor:pointer;background:#dfe6ec}.filters button.active{background:#ffb400}
+.about{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:35px;align-items:center;background:#fff;border-radius:24px;padding:35px}
+.about img{width:100%;max-width:340px;border-radius:20px;margin:auto;display:block}
+.about h3{font-size:28px;margin-bottom:8px}.about p{line-height:1.7;color:#555}
+.dark{background:#0b1f35;color:#fff;max-width:none}.dark .card{background:#132d4a}.dark .card p{color:#d6e2ee}
+.faq{background:#fff;border-radius:14px;margin:12px 0;padding:18px;cursor:pointer}.faq p{display:none;margin-top:12px;line-height:1.6;color:#555}
+.contact{background:#ffb400;text-align:center;border-radius:24px;padding:45px 20px;line-height:1.8}
+footer{background:#071627;color:#fff;text-align:center;padding:28px;line-height:1.7}
+.whatsapp{position:fixed;right:18px;bottom:18px;background:#25d366;color:#fff;width:62px;height:62px;border-radius:50%;display:grid;place-items:center;font-size:30px;text-decoration:none}
+@media(max-width:700px){nav{display:none}}
+</style></head><body>
 
-    <title>My Student Portfolio</title>
+<header><div class="logo">OHOSU<span>-MACHINERIES</span></div>
+<nav><a href="#products">Products</a><a href="#about">About</a><a href="#services">Services</a><a href="#contact">Contact</a></nav></header>
 
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            margin: 0;
-            background-color: #f4f7fb;
-            color: #222;
-        }
+<div class="hero"><p>⭐ Serving Nigeria Since 2008 • RC: 788320</p>
+<h1>Generators, Engines<br>& <span>Machineries</span></h1>
+<p>Lister generators, diesel engines, spare parts, agro machines and block machines. New and fairly used, with repair, servicing and nationwide waybill.</p>
+<a class="btn" href="https://wa.me/2348062646329?text=Hello%20Ohosu-Machineries,%20I%20need%20a%20machine/generator">💬 Chat on WhatsApp</a></div>
 
-        header {
-            background-color: #123456;
-            color: white;
-            text-align: center;
-            padding: 40px 20px;
-        }
+<section id="products"><h2>Our Products</h2><p class="sub">Choose category, tap Ask Price to chat us.</p>
+<div class="filters">
+<button class="active" onclick="filterItems('all',this)">All</button>
+<button onclick="filterItems('engine',this)">Engines</button>
+<button onclick="filterItems('generator',this)">Generators</button>
+<button onclick="filterItems('agro',this)">Agro</button>
+<button onclick="filterItems('block',this)">Block Machine</button>
+</div><div class="grid" id="productGrid"></div></section>
 
-        nav {
-            background-color: #0b243d;
-            padding: 15px;
-            text-align: center;
-        }
+<section id="about"><h2>About Us</h2><p class="sub">Trusted since 2008.</p>
+<div class="about"><img src="obinna.jpeg" alt="Mr Obinna Romanus Odoemanem">
+<div><h3>Mr. Obinna Romanus Odoemanem</h3><p><b>Managing Director</b><br>Ohosu-Machineries And Co. Limited</p>
+<p style="margin-top:14px">Since 2008, we have supplied generators, diesel engines, spare parts and machinery to farmers, factories, block industries and homes across Nigeria, with repair, servicing and reliable nationwide delivery.</p></div></div></section>
 
-        nav a {
-            color: white;
-            text-decoration: none;
-            margin: 10px;
-        }
+<section class="dark" id="services"><h2>Repair & Servicing</h2><p class="sub" style="color:#d6e2ee">We sell am, we service am too.</p>
+<div class="grid">
+<div class="card"><div><h3>🔧 Generator Repair</h3><p>Fault finding and professional repair.</p></div></div>
+<div class="card"><div><h3>🧰 Servicing & Overhaul</h3><p>Regular servicing, engine overhaul and parts replacement.</p></div></div>
+<div class="card"><div><h3>🚚 Nationwide Waybill</h3><p>Payment before delivery. Delivery fee paid by customer.</p></div></div>
+</div></section>
 
-        section {
-            max-width: 850px;
-            margin: 25px auto;
-            padding: 25px;
-            background-color: white;
-            border-radius: 10px;
-        }
+<section><h2>Delivery Information</h2><p class="sub">Clear terms, no argument.</p>
+<div class="faq" onclick="toggleFaq(this)"><b>How does delivery work? +</b><p>Pay first, then send your name, state, town and phone number. We waybill through reliable transport companies.</p></div>
+<div class="faq" onclick="toggleFaq(this)"><b>Who pays delivery fee? +</b><p>Delivery fee is paid by the customer.</p></div></section>
 
-        h2 {
-            color: #123456;
-        }
+<section id="contact"><div class="contact"><h2>Visit or Chat With Us</h2>
+<p><b>Ohosu-Machineries And Co. Limited</b><br>No. 3, Block/Plot 133, KM 13 Keffi-Abuja Way,<br>One Man Village, Karu, Nasarawa State<br>📞 08062646329<br>✉️ info@ohosumachineries.com</p>
+<a class="btn" href="https://wa.me/2348062646329">💬 Order on WhatsApp</a></div></section>
 
-        footer {
-            background-color: #123456;
-            color: white;
-            text-align: center;
-            padding: 20px;
-        }
-    </style>
-</head>
- 
- </html>
- 
-        </body>  
+<footer>© 2026 Ohosu-Machineries And Co. Limited • RC: 788320 • Since 2008</footer>
+<a class="whatsapp" href="https://wa.me/2348062646329">💬</a>
 
-    <header>
-        <img src="" alt="Photograph of Clement Okon Eyo">
-        <h1>Welcome to My Portfolio</h1>
-        <p>My Name is Clement Okon Eyo, an Aspiring Software Developer</p>
-    </header>
-
-    <nav>
-        <a href="#about">About Me</a>
-        <a href="#skills">My Skills</a>
-        <a href="#projects">My Projects</a>
-        <a href="#contact">Contact</a>
-    </nav>
-
-    <section id="about">
-        <h2>About Me</h2>
-
-        <p>
-            Hello! I am a student of Miva Open University, currently learning programming, web development and cyber security.
-            I am passionate about technology and solving problems through
-            computer programming.
-        </p>
-    </section>
-
-    <section id="skills">
-        <h2>My Skills</h2>
-
-        <ul>
-            <li>HTML</li>
-            <li>CSS</li>
-            <li>Python Programming</li>
-            <li>Problem Solving</li>
-            <li>Cyber Security</li>
-        </ul>
-    </section>
-
-    <section id="projects">
-        <h2>My Projects</h2>
-
-        <p>
-            I am currently developing my programming skills and building
-            projects that demonstrate what I have learned.
-        </p>
-    </section>
-
-    <section id="contact">
-        <h2>Contact Me</h2>
-
-        <p>
-            Phone Number: 
-            <a href="tel:+2349064263364">+2349064263364</a>
-        </p>
-
-        <p>Email: Eyoclementokon@gmail.com</p>
-    </section>
-
-    <footer>
-        <p>&copy; 2026 My Student Portfolio</p>
-    </footer>
-
-</body>
-</html>
-```
+<script>
+const products=[
+["IMEX Lister Engine","engine","imex.jpeg","New Lister engine for farms and factories."],
+["Zingfang 1115 Diesel Engine","engine","zingfang-1115.jpeg","Strong and durable 1115 diesel engine."],
+["ATLAS ZS1115 Diesel Engine","engine","atlas-zs1115.jpeg","Brand new in crate, 185kg."],
+["SUMEC FIRMAN SPG3000","generator","firman-spg3000.jpeg","Petrol generator for home and shop."],
+["MAXMECH WG 200i","generator","welding-generator.jpeg","Welding generator for site work."],
+["Jumbo Premium Rice Huller","agro","rice-huller.jpeg","Made in India agro processing machine."],
+["Block Moulding Machine","block","block-machine.jpeg","For concrete block production."],
+["GOUDE ZW-10 Vibrator Motor","block","vibrator.jpeg","Vibrating motor for block machines."]
+];
+const grid=document.getElementById('productGrid');
+products.forEach(p=>{grid.innerHTML+=`<div class="card item ${p[1]}"><img src="${p[2]}" alt="${p[0]}"><div><h3>${p[0]}</h3><p>${p[3]}</p><a href="https://wa.me/2348062646329?text=${encodeURIComponent('Hello, I need '+p[0]+'. What is the price?')}">Ask Price →</a></div></div>`});
+function filterItems(t,b){document.querySelectorAll('.filters button').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.querySelectorAll('.item').forEach(i=>i.style.display=(t=='all'||i.classList.contains(t))?'block':'none')}
+function toggleFaq(e){let p=e.querySelector('p');p.style.display=p.style.display=='block'?'none':'block'}
+</script></body></html>
