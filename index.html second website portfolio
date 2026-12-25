@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clement Eyo | Web Developer & Designer</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI',sans-serif; }
+:root { --bg:#0f0f14; --card:#1a1a22; --accent:#a855f7; --text:#fff; --muted:#a1a1aa; }
+body.light { --bg:#ffffff; --card:#f4f4f5; --text:#111; --muted:#555; }
+body { background:var(--bg); color:var(--text); transition:0.3s; }
+nav { display:flex; justify-content:space-between; align-items:center; padding:20px 5%; position:sticky; top:0; background:var(--bg); z-index:10; }
+.logo { font-weight:900; font-size:22px; } .logo span{color:var(--accent)}
+nav a { color:var(--text); text-decoration:none; margin-left:20px; }
+.btn { background:var(--accent); color:white; padding:12px 22px; border-radius:30px; border:none; cursor:pointer; font-weight:700; text-decoration:none; display:inline-block; }
+.hero { padding:60px 5%; display:flex; align-items:center; gap:40px; max-width:1100px; margin:auto; }
+.hero-text { flex:1; }
+.hero-text h1 { font-size:clamp(32px, 5vw, 58px); line-height:1.1; }
+.hero-text h1 span{color:var(--accent)}
+.hero-text p { color:var(--muted); margin:18px 0; max-width:550px; }
+.hero-img { flex:1; text-align:center; }
+.hero-img img { width:100%; max-width:380px; height:420px; object-fit:cover; object-position:top; border-radius:20px; border:4px solid var(--accent); box-shadow:0 20px 40px rgba(0,0,0,0.4); }
+.hero-img p { margin-top:10px; font-size:13px; color:var(--muted); }
+.filters { text-align:center; margin:20px; }
+.filters button { padding:10px 18px; border-radius:20px; border:1px solid var(--accent); background:transparent; color:var(--text); margin:5px; cursor:pointer; }
+.filters button.active { background:var(--accent); color:white; }
+.grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; padding:0 5% 50px; }
+.card { background:var(--card); border-radius:16px; overflow:hidden; }
+.card img { width:100%; height:200px; object-fit:cover; }
+.card-body { padding:18px; } .tag{ color:var(--accent); font-size:12px; font-weight:700; }
+.card-body h3{margin:8px 0} .card-body p{color:var(--muted); font-size:14px}
+.card-body a{color:var(--accent); text-decoration:none; font-weight:700}
+.compare { position:relative; height:260px; overflow:hidden; border-radius:16px; margin:0 5% 40px; background:#333; }
+.compare img { position:absolute; width:100%; height:100%; object-fit:cover; }
+.compare .after { clip-path: inset(0 50% 0 0); }
+.compare input { position:absolute; bottom:10px; left:10px; width:90%; z-index:5; }
+section{padding:30px 5%}
+.contact-box { background:var(--card); max-width:600px; margin:20px auto; padding:25px; border-radius:16px; text-align:center; }
+.contact-box a { color:var(--accent); text-decoration:none; font-weight:700; display:block; margin:8px 0; font-size:18px; }
+form { max-width:500px; margin:auto; display:flex; flex-direction:column; gap:12px; margin-top:20px; }
+input, textarea { padding:14px; border-radius:10px; border:1px solid #333; background:var(--card); color:var(--text); }
+footer{text-align:center; padding:30px; color:var(--muted)}
+footer a{color:var(--accent); text-decoration:none; margin:0 8px;}
+@media(max-width:768px){ .grid{grid-template-columns:1fr} nav a:not(.btn){display:none} .hero{flex-direction:column; text-align:center} .hero-img img{height:340px} }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">CLEMENT <span>EYO.</span></div>
+  <div>
+    <a href="#work">Work</a>
+    <a href="#about">About</a>
+    <button class="btn" onclick="toggleTheme()">🌙 / ☀️</button>
+    <a href="#contact" class="btn">Hire Me</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="hero-text">
+    <p>👋 Hello, I'm Clement Eyo —reside in Abuja, Nigeria</p>
+    <h1>I Design & Build <span>Responsive</span> & Interactive Websites.</h1>
+    <p>Web Developer & UI Designer. This portfolio is my project — Responsive and Interactive Personal Portfolio. I design,code and build.</p>
+    <br>
+    <button class="btn" onclick="document.getElementById('work').scrollIntoView({behavior:'smooth'})">View My Work ↓</button>
+    <a href="https://wa.me/2349064263364" target="_blank" class="btn" style="background:transparent;border:1px solid var(--accent)">Chat on WhatsApp</a>
+  </div>
+  <div class="hero-img">
+    <img src="clement.jpg.jpeg" alt="Clement Eyo">
+    <p>Clement Eyo • Web Developer & Designer</p>
+  </div>
+</div>
+
+<div class="filters" id="work">
+  <button class="active" onclick="filterProjects('all',this)">All</button>
+  <button onclick="filterProjects('dev',this)">Development</button>
+  <button onclick="filterProjects('design',this)">Design</button>
+</div>
+
+<div class="grid">
+  <div class="card" data-type="dev">
+    <img src="https://picsum.photos/600/400?random=1">
+    <div class="card-body"><span class="tag">FEATURED PROJECT</span><h3>Responsive & Interactive Personal Portfolio</h3><p>HTML, CSS, JavaScript • Mobile-first, Dark/Light mode, Filter, Before/After Slider</p><br><a href="#">Live Demo →</a> | <a href="#">GitHub →</a></div>
+  </div>
+  <div class="card" data-type="dev">
+    <img src="https://picsum.photos/600/400?random=2">
+    <div class="card-body"><span class="tag">DEVELOPMENT</span><h3>Restaurant Landing Page</h3><p>HTML, CSS, JavaScript • Animations + Working Form</p><br><a href="#">Live Demo →</a> | <a href="#">GitHub →</a></div>
+  </div>
+  <div class="card" data-type="design">
+    <img src="https://picsum.photos/600/400?random=3">
+    <div class="card-body"><span class="tag">DESIGN</span><h3>Bank App UI Design</h3><p>Figma • 4 Screens • Modern Fintech Design</p><br><a href="#">View in Figma →</a></div>
+  </div>
+  <div class="card" data-type="design">
+    <img src="https://picsum.photos/600/400?random=4">
+    <div class="card-body"><span class="tag">DESIGN</span><h3>Food Delivery App</h3><p>Figma • UX Flow + Interactive Prototype</p><br><a href="#">View in Figma →</a></div>
+  </div>
+  <div class="card" data-type="dev">
+    <img src="https://picsum.photos/600/400?random=5">
+    <div class="card-body"><span class="tag">DEVELOPMENT</span><h3>Weather Web App</h3><p>JavaScript + API • Live weather for any city</p><br><a href="#">Live Demo →</a> | <a href="#">GitHub →</a></div>
+  </div>
+  <div class="card" data-type="design">
+    <img src="https://picsum.photos/600/400?random=6">
+    <div class="card-body"><span class="tag">DESIGN</span><h3>Website Redesign</h3><p>Before / After • Drag slider below to see</p><br><a href="#">Case Study →</a></div>
+  </div>
+</div>
+
+<section>
+  <h2 style="text-align:center;margin-bottom:15px">Before / After Redesign - Drag am 👇</h2>
+  <div class="compare">
+    <img src="https://picsum.photos/800/400?random=10">
+    <img class="after" id="afterImg" src="https://picsum.photos/800/400?random=11">
+    <input type="range" min="0" max="100" value="50" oninput="document.getElementById('afterImg').style.clipPath='inset(0 '+(100-this.value)+'% 0 0)'">
+  </div>
+</section>
+
+<section id="about" style="text-align:center">
+  <h2>About Clement Eyo</h2><br>
+  <p style="color:var(--muted);max-width:600px;margin:auto">I am a web developer and designer from Abuja, Nigeria. I love to turn ideas to clean, fast, responsive websites that people enjoy using. Tools: Figma, HTML, CSS, JavaScript, React, Tailwind.</p>
+  <br><p><b>Skills:</b> Web Design • Frontend Development • Responsive Design • UI/UX</p>
+</section>
+
+<section id="contact">
+  <h2 style="text-align:center">Let's Build Something 🔥</h2>
+  <div class="contact-box">
+    <p>Reach me directly:</p>
+    <a href="mailto:Eyoclementokon@gmail.com">📧 Eyoclementokon@gmail.com</a>
+    <a href="tel:+2349064263364">📞 090 6426 3364</a>
+    <a href="https://wa.me/2349064263364" target="_blank">💬 Chat me on WhatsApp</a>
+  </div>
+  <form onsubmit="sendMsg(event)">
+    <input type="text" placeholder="Your Name" required>
+    <input type="email" placeholder="Your Email" required>
+    <textarea rows="4" placeholder="Tell me about your project, Clement..." required></textarea>
+    <button class="btn" type="submit">Send Message</button>
+    <p id="msgOk" style="text-align:center;color:green"></p>
+  </form>
+</section>
+
+<footer>© 2026 Clement Eyo • Responsive & Interactive Personal Portfolio<br><br>
+<a href="mailto:Eyoclementokon@gmail.com">Email</a> • 
+<a href="tel:+2349064263364">Call</a> • 
+<a href="https://wa.me/2349064263364" target="_blank">WhatsApp</a>
+</footer>
+
+<script>
+function toggleTheme(){ document.body.classList.toggle('light'); }
+function filterProjects(type, btn){
+  document.querySelectorAll('.filters button').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.card').forEach(card=>{
+    card.style.display = (type==='all' || card.dataset.type===type) ? 'block' : 'none';
+  });
+}
+function sendMsg(e){ e.preventDefault(); document.getElementById('msgOk').innerText = "Message sent! Clement go reply you soon ✅"; e.target.reset(); }
+</script>
+</body>
+</html>
